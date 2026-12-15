@@ -2,155 +2,73 @@
 layout: default
 title: Home
 ---
-<span class="anchor" id="about"  id="about"></span>
-<div class="docs-section">
-  <h4>About</h4>
-  <p>
-  Hello! I'm a 4th year PhD student in the Machine Learning Department at Carnegie Mellon University, advised by  <a href="https://feifang.info" target="_blank">Fei Fang</a>, and funded by an NSF GRFP Fellowship and a K&L Gates Presidential Fellowship. 
-  My research focuses on how we evaluate and design AI systems for human decision-making, particularly when we only have limited information. My work combines tools from statistics and game theory with real-world collaborators, and my work has been deployed in domains such as food sustainability and behavioral health. 
-  Recently, I've been thinking about: 
-  <ul> 
-    <li><b>AI Evaluation Systems</b>: How can we design evaluations that guide AI development toward desirable outcomes?<br><a href="https://arxiv.org/abs/2611.09780v1" target="_blank">Strategic Leaderboard Competition</a>, <a href="https://arxiv.org/abs/2605.22612" target="_blank">Benchmarks and Assumptions</a>, <a href="https://arxiv.org/abs/2410.11212" target="_blank">Data-Driven RCTs</a></li>
-    <li><b>Human-AI Decision-Making</b>: When does the introduction of AI improve human decisions?<br><a href="https://arxiv.org/abs/2511.21721v1" target="_blank">AI in Behavioral Health</a>, <a href="https://arxiv.org/abs/2606.20628" target="_blank">Models of Human-AI Teaching</a>, <a href="https://arxiv.org/abs/2604.04808" target="_blank">Decision-Focused Explanations</a></li>
-    <li><b>Decision-Making with Human Preferences</b>: How can we design AI platforms that guide sequential decisions while respecting human choice?<br><a href="https://arxiv.org/abs/2502.10353" target="_blank">Matching with Choice</a>, <a href="https://arxiv.org/abs/2406.00738" target="_blank">Food Rescue Notifications</a></li>
-  </ul> 
-  I previously obtained my MPhil in Advanced Computer Science, where I was a Churchill scholar and worked with <a href="https://www.cl.cam.ac.uk/~mj201/" target="_blank">Mateja Jamnik</a> to understand explainability through concept learning models. 
-  I received my BS in Computer Science and Math from the University of Maryland, during which I worked with <a href="http://johnpdickerson.com" target="_blank">John Dickerson</a> on fairness in rideshare, and with <a href="http://www.umiacs.umd.edu/user.php?path=jbg" target="_blank">Jordan Boyd-Graber</a> on entity linking algorithms. 
-  <br /> <br />
-  If you want to chat about any of these topics, or just about research in general, feel free to reach out! 
-  </p>
-</div>
-
-
-
-<!-- ========== PUBLICATIONS ========== -->
-<span class="anchor" id="publications"></span>
-<div class="docs-section">
-  <h4>Publications</h4>
-
-  <p>Most recent publications on <a href="{{ site.data.main_info.google_scholar }}" target="_blank">Google Scholar</a>.<br/>
-  <sup>‡</sup> indicates equal contribution.
-  </p>
-
-  <ul class="tab-nav">
-    <li><div class="button active" data-ref="#papers-selected">Selected</div></li>
-    <li><div class="button" data-ref="#papers-all">All</div></li>
-  </ul>
-
-  <div class="tab-content">
-    <div class="tab-pane active" id="papers-selected">
-      {% assign selected_papers = site.data.publications.papers | where: "selected", "y" %}
-      {% for paper in selected_papers %}
-        <div class="paper">
-          <p class="title"><b>{{ paper.title }}</b></p>
-          <p>{{ paper.authors }}</p>
-          <p><i>{{ paper.venue }}</i></p>
-           <div class="paper-buttons">
-            {% if paper.paper_pdf %}
-              <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">Paper</a>
-            {% endif %}
-
-            {% if paper.slides %}
-              <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank">Slides</a>
-            {% endif %}
-
-            {% if paper.poster %}
-              <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank">Poster</a>
-            {% endif %}
-
-            {% if paper.talk %}
-              <a class="button" href="{{ paper.talk }}" target="_blank">Talk</a>
-            {% endif %}
-
-            {% if paper.code %}
-              <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-            {% endif %}
-
-            {% if paper.website %}
-              <a class="button" href="{{ paper.website }}" target="_blank">Website</a>
-            {% endif %}
-
-            {% if paper.data %}
-              <a class="button" href="{{ paper.data }}" target="_blank">Data</a>
-            {% endif %}
-
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-
-    <div class="tab-pane" id="papers-all">
-      {% for paper in site.data.publications.papers %}
-        <div class="paper">
-          <p class="title"><b>{{ paper.title }}</b></p>
-          <p>{{ paper.authors }}</p>
-          <p><i>{{ paper.venue }}</i></p>
-           <div class="paper-buttons">
-            {% if paper.paper_pdf %}
-              <a class="button" href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank">Paper</a>
-            {% endif %}
-
-            {% if paper.slides %}
-              <a class="button" href="{{ paper.slides | prepend: site.baseurl }}" target="_blank">Slides</a>
-            {% endif %}
-
-            {% if paper.poster %}
-              <a class="button" href="{{ paper.poster | prepend: site.baseurl }}" target="_blank">Poster</a>
-            {% endif %}
-
-            {% if paper.talk %}
-              <a class="button" href="{{ paper.talk }}" target="_blank">Talk</a>
-            {% endif %}
-
-            {% if paper.code %}
-              <a class="button" href="{{ paper.code }}" target="_blank">Code</a>
-            {% endif %}
-
-            {% if paper.data %}
-              <a class="button" href="{{ paper.data }}" target="_blank">Data</a>
-            {% endif %}
-
-          </div>
-        </div>
-      {% endfor %}
+{% assign info = site.data.main_info %}
+<section class="intro">
+  <div class="intro-photo">
+    <img src="{{ info.profile_pic | prepend: site.baseurl }}" alt="Photo of Naveen Raman">
+    <div class="icons">
+      <a href="mailto:{{ info.email }}" title="Email" aria-label="Email"><i class="fa fa-envelope-o" aria-hidden="true"></i></a>
+      <a href="{{ info.github }}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+      <a href="{{ info.google_scholar }}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+      <a href="{{ info.cv | prepend: site.baseurl }}" target="_blank" rel="noopener" title="CV" aria-label="CV"><i class="ai ai-cv" aria-hidden="true"></i></a>
+      <a href="{{ info.twitter }}" target="_blank" rel="noopener" title="X / Twitter" aria-label="X / Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="{{ info.linkedin }}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
     </div>
   </div>
-</div>
 
-<!-- ========== NEWS ========== -->
-<span class="anchor" id="news"></span>
-<div class="docs-section">
-  <h4>News</h4>
-  <UL style="list-style-type: none; padding: 2px; overflow-y: scroll; height:300px;">
-    {% for news in site.data.news.news %}
-      <li> <b> {{news.date}} </b> - 
-      
-      {{news.info}}  </li> 
-    {% endfor %} 
-    
-  </UL>
-</div>
+  <div class="bio">
+    <p>
+      Hi, I'm Naveen Raman, a PhD student at Carnegie Mellon University in the Machine Learning Department, advised by
+      <a href="https://feifang.info" target="_blank" rel="noopener">Fei Fang</a>.
+    </p>
+    <p>
+      My research tackles how we can <b>design and evaluate AI systems that support human decision-making under imperfect information</b>,
+      with a focus on the technical problems that arise when AI systems are actually deployed.
+      I use tools from machine learning, statistics, and game theory to tackle problems faced by practitioners in domains such as health and social services.
+      I'm particularly interested in evaluating the impact of AI and using that to guide decision-making and policy.
+    </p>
+    <p>
+      My research is funded by an <a href="https://www.nsfgrfp.org/" target="_blank" rel="noopener">NSF GRFP Fellowship</a> and a
+      <a href="https://www.cmu.edu/ethics-ai/award-programs/index.html" target="_blank" rel="noopener">K&amp;L Gates Presidential Fellowship</a>,
+      and has been recognized through a <a href="https://arxiv.org/abs/2602.08187" target="_blank" rel="noopener">CHI Best Paper Honorable Mention</a>
+      and an <a href="https://aaai.org/conference/aaai/aaai-26/iaai-26-call/" target="_blank" rel="noopener">IAAI Deployed Application Award</a>.
+    </p>
+    <p>
+      During my PhD, I have interned at <a href="https://advertising.amazon.com/" target="_blank" rel="noopener">Amazon Ads</a>,
+      spent a summer with <a href="https://yiling.seas.harvard.edu/" target="_blank" rel="noopener">Yiling Chen</a> at Harvard,
+      and I work closely with <a href="https://bryanwilder.github.io/" target="_blank" rel="noopener">Bryan Wilder</a> and
+      <a href="https://www.heinz.cmu.edu/faculty-research/profiles/wiberg-holly/" target="_blank" rel="noopener">Holly Wiberg</a>.
+      I previously obtained my MPhil in Advanced Computer Science at the University of Cambridge under a
+      <a href="https://www.churchillscholarship.org/" target="_blank" rel="noopener">Churchill Scholarship</a>, where I worked with
+      <a href="https://www.cl.cam.ac.uk/~mj201/" target="_blank" rel="noopener">Mateja Jamnik</a>,
+      and a BS from the University of Maryland, where I worked with
+      <a href="http://johnpdickerson.com" target="_blank" rel="noopener">John Dickerson</a> and
+      <a href="http://www.umiacs.umd.edu/user.php?path=jbg" target="_blank" rel="noopener">Jordan Boyd-Graber</a>.
+    </p>
+  </div>
+</section>
 
-<!-- ========== READING ========== -->
-<span class="anchor" id="reading"></span>
-<div class="docs-section">
-  <h4>Reading List</h4>
-  <!-- <p> Scroll for older news </p> -->
-  <div style=" overflow-y: scroll; height:300px;"> 
-    {% for entry in site.data.reading %}
-      <OL style="padding: 2px;">
-        <h5> <b> {{entry.year}} </b> </h5> 
-        {% for book in entry.books %} 
-          <li> <a href="{{book.url}}">{{book.title}}</a> by {{book.author}} </li> 
-        
-        {% endfor %} 
-      </OL>
-
-    {% endfor %} 
-    </div> 
-</div>
-
-<div class="docs-section" id="template">
-    <h4>Acknowledgements</h4>
-    This website is made using a template by <a href="https://github.com/msaveski/www_personal"> Martin Saveski </a> 
-</div>
+<h2 class="section-title">Selected Projects</h2>
+<ol class="projects">
+  <li><span>
+    Understanding how <span class="hl">benchmarks and leaderboards</span> shape what AI developers build
+    (<a href="https://arxiv.org/abs/2605.22612" target="_blank" rel="noopener">NeurIPS 2026 GenAI4Health Workshop</a>,
+    <a href="https://arxiv.org/abs/2611.09780" target="_blank" rel="noopener">Preprint</a>).
+  </span></li>
+  <li><span>
+    <span class="hl">Designing algorithms for patient&ndash;provider matching</span> under preference uncertainty
+    (<a href="https://arxiv.org/abs/2502.10353" target="_blank" rel="noopener">ML4H Findings 2024</a>).
+  </span></li>
+  <li><span>
+    <span class="hl">Deploying and evaluating an LLM assistant</span> for peer-run behavioral health organizations
+    (<a href="https://arxiv.org/abs/2511.21721" target="_blank" rel="noopener">IAAI 2026</a>,
+    <a href="https://arxiv.org/abs/2602.08187" target="_blank" rel="noopener">CHI 2026</a>,
+    <a href="https://www.cs.cmu.edu/news/2026/peer-copilot" target="_blank" rel="noopener">CMU News</a>).
+  </span></li>
+  <li><span>
+    <span class="hl">Improving notification algorithms</span> for food rescue volunteers
+    (<a href="https://arxiv.org/abs/2406.00738" target="_blank" rel="noopener">NeurIPS 2024</a>,
+    <a href="https://arxiv.org/abs/2406.00738" target="_blank" rel="noopener">JAIR 2026</a>,
+    <a href="https://arxiv.org/abs/2511.15698" target="_blank" rel="noopener">IAAI 2026</a>).
+  </span></li>
+</ol>

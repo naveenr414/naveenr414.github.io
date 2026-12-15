@@ -1,0 +1,16 @@
+---
+layout: default
+title: Blog
+---
+{% assign posts = site.pages | where: "layout", "post" | sort: "date" | reverse %}
+<ul class="post-list">
+  {% for post in posts %}
+  <li>
+    <div class="date">{{ post.date | date: "%B %Y" }}</div>
+    <div>
+      <a class="title" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+      {% if post.description %}<div class="desc">{{ post.description }}</div>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

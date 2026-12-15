@@ -1,0 +1,23 @@
+---
+layout: default
+title: Publications
+---
+<h1 class="page-title">Publications</h1>
+<p class="page-subtitle">
+  Also on <a href="{{ site.data.main_info.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>.
+  <sup>‡</sup> indicates equal contribution.
+</p>
+
+<ul class="pub-list">
+{% for paper in site.data.publications.papers %}
+  <li class="pub">
+    <div>
+      <span class="pub-title">{{ paper.title }}</span>
+      {% assign sep = "" %}
+      <span class="pub-links">[{% if paper.paper_pdf %}{{ sep }}<a href="{{ paper.paper_pdf | prepend: site.baseurl }}" target="_blank" rel="noopener">paper</a>{% assign sep = ", " %}{% endif %}{% if paper.code %}{{ sep }}<a href="{{ paper.code }}" target="_blank" rel="noopener">code</a>{% assign sep = ", " %}{% endif %}{% if paper.website %}{{ sep }}<a href="{{ paper.website }}" target="_blank" rel="noopener">website</a>{% assign sep = ", " %}{% endif %}{% if paper.slides %}{{ sep }}<a href="{{ paper.slides | prepend: site.baseurl }}" target="_blank" rel="noopener">slides</a>{% assign sep = ", " %}{% endif %}{% if paper.poster %}{{ sep }}<a href="{{ paper.poster | prepend: site.baseurl }}" target="_blank" rel="noopener">poster</a>{% assign sep = ", " %}{% endif %}{% if paper.talk %}{{ sep }}<a href="{{ paper.talk }}" target="_blank" rel="noopener">talk</a>{% assign sep = ", " %}{% endif %}{% if paper.data %}{{ sep }}<a href="{{ paper.data }}" target="_blank" rel="noopener">data</a>{% endif %}]</span>
+    </div>
+    <div class="pub-authors">{{ paper.authors }}</div>
+    <div class="pub-venue">{{ paper.venue }}</div>
+  </li>
+{% endfor %}
+</ul>

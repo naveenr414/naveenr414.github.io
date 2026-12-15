@@ -1,0 +1,16 @@
+---
+layout: default
+title: Reading List
+---
+<h1 class="page-title">Reading List</h1>
+
+{% for entry in site.data.reading %}
+<section class="reading-year">
+  <h2>{{ entry.year }}</h2>
+  <ul class="book-list">
+    {% for book in entry.books %}
+    <li>{% if book.url %}<a href="{{ book.url }}" target="_blank" rel="noopener">{{ book.title }}</a>{% else %}{{ book.title }}{% endif %}<span class="author"> &mdash; {{ book.author }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

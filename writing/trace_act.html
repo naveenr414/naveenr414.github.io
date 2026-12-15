@@ -1,0 +1,122 @@
+---
+layout: post
+title: "An Annotated Copy of the TRACE Act"
+date: 2026-12-15
+description: Some thoughts and an annotated reading of the TRACE Act, which requires ID checks when uploading or downloading foreign AI models.
+---
+<p>
+Recently, representatives have put out bipartisan legislation called the <a href="https://www.congress.gov/bill/119th-congress/house-bill/11301" target="_blank" rel="noopener">TRACE Act</a> designed to increase checks on people uploading and downloading large AI models and agents from certain &ldquo;foreign entities of concern.&rdquo;
+The bill is introduced by Josh Gottheimer (Democrat from New Jersey) and John Moolenaar (Republican from Michigan), and is intended to help stop cybercriminals using these models to cause destruction.
+The bill does so by requiring anyone who uploads or downloads models developed by these foreign entities to register with sites like Hugging Face.
+After reading through the bill, I think there are three fundamental issues, along with a few other points that are unclear or are hard to interpret.
+</p>
+
+<ol class="issues">
+  <li><strong>Undue burden on downloaders.</strong>
+  The bill requires proof of identification for those who download and use open source models.
+  Doing this can place undue burdens on people using open source models, and can discourage further development in the open source space.</li>
+  <li><strong>Unclear what purpose this serves.</strong>
+  The stated purpose of the law is to help deter cybersecurity threats, but this does little towards that purpose.
+  Most users of open source models are non-malicious, and it&rsquo;s not clear to me whether open source models are necessarily more dangerous than closed source ones.
+  Moreover, information on who downloads or uploads a model has little relevance to assessing how they used these tools (if they did) for cyberattacks.</li>
+  <li><strong>Inconsistency and difficulty of measurement and enforcement.</strong>
+  Models regulated by this statute are restricted by a parameter count, but the parameter count is neither specified nor is updated frequently.
+  In many other laws, they use compute counts instead, and this seems to be better practice, especially with training data size playing a larger role in model capabilities.</li>
+</ol>
+
+<p>
+I went through and annotated a version of the bill below, pointing out some parts which are either anomalous, or don&rsquo;t line up with parts of the machine learning landscape.
+Being a relatively young but fast moving field, many issues related to LLMs are still being debated and understood, so there&rsquo;s large amounts of uncertainty.
+</p>
+
+<h2>The annotated bill</h2>
+
+<div class="annotated">
+  <div class="anno-text bill">
+    <div class="bill-head">
+      <div class="bill-num">H.R. 11301 &middot; 119th Congress</div>
+      <div class="bill-title">TRACE Act</div>
+      <div class="bill-meta">Introduced December 9, 2026, by Mr. Gottheimer (for himself and Mr. Moolenaar); referred to the Committee on Energy and Commerce.
+      <a href="https://www.congress.gov/bill/119th-congress/house-bill/11301" target="_blank" rel="noopener">Official text</a></div>
+      <div class="bill-purpose">To require covered platforms to collect and maintain registration information from users who upload or download certain artificial intelligence models, agents, and tools, and for other purposes.</div>
+    </div>
+<p class="b-sec">SECTION 1. SHORT TITLE.</p>
+<p class="b-l0">This Act may be cited as the “TRACE Act”.</p>
+<p class="b-sec">SEC. 2. REGISTRATION INFORMATION REQUIRED FOR CERTAIN FOUNDATION AI MODELS.</p>
+<p class="b-l0"><span class="b-enum">(a)</span> <span class="b-head">User Registration Required.</span>&mdash;Not later than 1 year after the date of the enactment of this Act, the Secretary, acting through the Office of Information and Communications Technology and Services, shall <mark class="anno">require a covered platform to collect (before a user may upload or download a covered model)</mark><span class="anno-note">I assume this is largely targeting Hugging Face, as the main distributor of model weights in the US.</span> and maintain the following information:</p>
+<p class="b-l1"><span class="b-enum">(1)</span> With regard to a downloader of a covered model, the <mark class="anno">name, country, affiliation, and verified email and phone number, and payment information (if applicable)</mark><span class="anno-note">The requirements on the download side strike me as a bit odd. Hugging Face does require a login for certain models, but requiring a phone number and payment information might discourage people from downloading open source models, or push them toward alternative venues that don’t require this.</span>.</p>
+<p class="b-l1"><span class="b-enum">(2)</span> With regard to an uploader of a covered model&mdash;</p>
+<p class="b-l2"><span class="b-enum">(A)</span> <mark class="anno">for an individual, a government ID</mark><span class="anno-note">I wonder how much more prevalent torrenting or other forms of model distribution would become. At least now, Hugging Face is both a legitimate organization and widely used, but with this law, the ecosystem could become more fragmented.</span>; and</p>
+<p class="b-l2"><span class="b-enum">(B)</span> for an organization&mdash;</p>
+<p class="b-l3"><span class="b-enum">(i)</span> <mark class="anno">documentation of the legal formation or registration of that organization</mark><span class="anno-note">It’s not clear to me how this data would be beneficial for cybersecurity. Yes, it is nice to know who is uploading models, but for the models people actually use, this is mostly public information.</span> (such as articles of incorporation or a certificate of formation or the foreign equivalent);</p>
+<p class="b-l3"><span class="b-enum">(ii)</span> the employer identification number of that organization, if applicable; and</p>
+<p class="b-l3"><span class="b-enum">(iii)</span> <mark class="anno">the name and verification of the identify of each beneficial owner</mark><span class="anno-note">Most of the developers of these open source models are large Chinese companies, rather than smaller organizations or those without a legitimate organization behind them. Looking at the last 30 days of Hugging Face data, 59% of downloads of models larger than 1B parameters came from Chinese labs. These are mostly well-known models such as Qwen or DeepSeek, with large research teams and publications behind them. In general, it’s hard to develop widely used models without a large, well-known organization providing compute and resources.</span>.</p>
+<p class="b-l0"><span class="b-enum">(b)</span> <span class="b-head">Protection of Registration Information.</span>&mdash;</p>
+<p class="b-l1"><span class="b-enum">(1)</span> <span class="b-head">Purpose limitation.</span>&mdash;A covered platform <mark class="anno">may collect, use, and maintain registration information only to comply with this section</mark><span class="anno-note">Compared with the <a href="https://trumpwhitehouse.archives.gov/presidential-actions/executive-order-taking-additional-steps-address-national-emergency-respect-significant-malicious-cyber-enabled-activities/" target="_blank" rel="noopener">older executive order</a>, the limits on who can see the data and what it can be used for are more specific and clearer.</span>, and may not use such registration information for any other purpose.</p>
+<p class="b-l1"><span class="b-enum">(2)</span> <span class="b-head">Prohibition on sale and transfer.</span>&mdash;A covered platform may not sell, license, rent, trade, or otherwise transfer registration information to any third party, including a data broker, for monetary or other valuable consideration.</p>
+<p class="b-l1"><span class="b-enum">(3)</span> <span class="b-head">Prohibited uses.</span>&mdash;A covered platform may not use registration information, or any information derived from registration information, to&mdash;</p>
+<p class="b-l2"><span class="b-enum">(A)</span> target advertising;</p>
+<p class="b-l2"><span class="b-enum">(B)</span> build a profile of a user for any purpose unrelated to compliance with this section; or</p>
+<p class="b-l2"><span class="b-enum">(C)</span> train or improve an artificial intelligence model.</p>
+<p class="b-l1"><span class="b-enum">(4)</span> <span class="b-head">Data minimization.</span>&mdash;A covered platform may not require a user to provide any information under subsection (a) beyond the information described in that subsection.</p>
+<p class="b-l1"><span class="b-enum">(5)</span> <span class="b-head">Data security.</span>&mdash;A covered platform shall maintain reasonable administrative, technical, and physical safeguards, including encryption, to protect registration information from unauthorized access, use, or disclosure, consistent with standards issued by the Secretary, in consultation with the Director of the National Institute of Standards and Technology.</p>
+<p class="b-l1"><span class="b-enum">(6)</span> <span class="b-head">Retention and deletion.</span>&mdash;A covered platform shall delete registration information relating to a user not later than 2 years after the account of the user on the platform was last accessed.</p>
+<p class="b-l1"><span class="b-enum">(7)</span> <span class="b-head">Limits on disclosure.</span>&mdash;A covered platform may disclose registration information only&mdash;</p>
+<p class="b-l2"><span class="b-enum">(A)</span> to the Secretary or a law enforcement agency pursuant to a warrant, court order, or subpoena;</p>
+<p class="b-l2"><span class="b-enum">(B)</span> to a service provider that processes the information on behalf of the platform solely to carry out this section, under a written contract that prohibits the service provider from retaining, using, or disclosing the information for any other purpose; or</p>
+<p class="b-l2"><span class="b-enum">(C)</span> to the user to whom the information relates, at the request of that user.</p>
+<p class="b-l1"><span class="b-enum">(8)</span> <span class="b-head">Breach notification.</span>&mdash;Not later than 30 days after discovering unauthorized access to registration information, a covered platform shall notify each affected user and the Secretary.</p>
+<p class="b-l0"><span class="b-enum">(c)</span> <span class="b-head">Threshold for Covered Models.</span>&mdash;</p>
+<p class="b-l1"><span class="b-enum">(1)</span> <span class="b-head">In general.</span>&mdash;Not later than 1 year after the date of the enactment of this Act, the Secretary, acting through the Office of Information and Communications Technology and Services, <mark class="anno">shall issue the total parameter levels that constitute a covered model</mark><span class="anno-note">It’s unclear to me why the bill uses total parameter counts rather than the amount of compute used. There’s a big difference between an undertrained and an overtrained model, and over time even small models tend to be trained on more tokens. See <a href="https://arxiv.org/abs/2405.10799" target="_blank" rel="noopener">arXiv:2405.10799</a>.</span> and <mark class="anno">shall update such levels not less frequently than annually</mark><span class="anno-note">Issuing parameter thresholds even annually might not be enough, given how quickly AI technology progresses.</span>.</p>
+<p class="b-l1"><span class="b-enum">(2)</span> <span class="b-head">Designation of covered models.</span>&mdash;The Secretary, acting through the Office of Information and Communications Technology and Services, may designate a covered model at any time.</p>
+<p class="b-l0"><span class="b-enum">(d)</span> <span class="b-head">Penalties.</span>&mdash;</p>
+<p class="b-l1"><span class="b-enum">(1)</span> <span class="b-head">Covered platform.</span>&mdash;A covered platform in violation of this section shall be fined up to $50,000 per violation.</p>
+<p class="b-l1"><span class="b-enum">(2)</span> <span class="b-head">False information.</span>&mdash;Any user that knowingly gives false information under this section shall be fined up to $10,000 per violation.</p>
+<p class="b-l1"><span class="b-enum">(3)</span> <span class="b-head">Safe harbor.</span>&mdash;A covered platform is not liable for the false information of a user or a covered model the platform reasonably failed to identify if the platform meets each of the following requirements:</p>
+<p class="b-l2"><span class="b-enum">(A)</span> Maintains a written compliance program that meets standards set by the Secretary, acting through the Office of Information and Communications Technology and Services, by rule.</p>
+<p class="b-l2"><span class="b-enum">(B)</span> Requires registration for each covered model.</p>
+<p class="b-l2"><span class="b-enum">(C)</span> <mark class="anno">Not later than 10 business days after the platform receives a report from a user</mark><span class="anno-note">This looks pretty similar to the notice-and-takedown ideas in the <a href="https://www.copyright.gov/legislation/dmca.pdf" target="_blank" rel="noopener">DMCA</a>.</span>, or after the platform obtains actual knowledge that information accompanying a model indicates that the model is a covered model, the platform requires registration for access to the model or removes the model from the platform when a user reports or the model card, repository description, or other information accompanying the model, AI agent, or tool clearly indicates the model is a covered model.</p>
+<p class="b-l2"><span class="b-enum">(D)</span> Relied in good faith on the information provided by the user.</p>
+<p class="b-l0"><span class="b-enum">(e)</span> <span class="b-head">Rules of Construction.</span>&mdash;Nothing in this section may be construed as&mdash;</p>
+<p class="b-l1"><span class="b-enum">(1)</span> <mark class="anno">authorizing the denial of access to a user that is in compliance with the requirements of this section</mark><span class="anno-note">Banking has had analogous know-your-customer laws. For clients from some countries, the documentation became onerous enough that banks simply stopped serving customers from those places. That might not happen here, but adding these burdens could make it more convenient to deny users. See <a href="https://www.gao.gov/products/gao-18-313" target="_blank" rel="noopener">GAO-18-313</a>.</span>;</p>
+<p class="b-l1"><span class="b-enum">(2)</span> requiring registration to access any model, AI agent, or tool that is not a covered model; or</p>
+<p class="b-l1"><span class="b-enum">(3)</span> requiring a covered platform or the Secretary to review or approve a covered model, AI agent, or tool before it is uploaded or otherwise made available.</p>
+<p class="b-l0"><span class="b-enum">(f)</span> <span class="b-head">Definitions.</span>&mdash;In this section:</p>
+<p class="b-l1"><span class="b-enum">(1)</span> <span class="b-head">Affiliation.</span>&mdash;The term “affiliation” means the organization, employer, or institution, if any, on whose behalf the user is acting.</p>
+<p class="b-l1"><span class="b-enum">(2)</span> <span class="b-head">AI agent.</span>&mdash;The term “AI agent” means a software-based system that&mdash;</p>
+<p class="b-l2"><span class="b-enum">(A)</span> <mark class="anno">uses an AI model to perceive, plan, or make decisions</mark><span class="anno-note">This is a fairly broad standard for what an AI agent is. It also raises the question of what happens with non-LLM agents (e.g., traditional planning or search-based software).</span>;</p>
+<p class="b-l2"><span class="b-enum">(B)</span> autonomously interacts with other software systems, digital services, users, external environments, or AI agents on behalf of a person; and</p>
+<p class="b-l2"><span class="b-enum">(C)</span> involves minimal or no human interaction beyond the initial direction.</p>
+<p class="b-l1"><span class="b-enum">(3)</span> <span class="b-head">Artificial intelligence; ai.</span>&mdash;The terms “artificial intelligence” and “AI” have the meaning given the term “artificial intelligence” in section 5002 of the National Artificial Intelligence Initiative Act of 2020 (15 U.S.C. 9401).</p>
+<p class="b-l1"><span class="b-enum">(4)</span> <span class="b-head">Beneficial owner.</span>&mdash;The term “beneficial owner” has the meaning given that term in section 5336(a) of title 31, United States Code.</p>
+<p class="b-l1"><span class="b-enum">(5)</span> <span class="b-head">Covered model.</span>&mdash;The term “covered model” means a foundation model, AI agent, or tool that&mdash;</p>
+<p class="b-l2"><span class="b-enum">(A)</span> is&mdash;</p>
+<p class="b-l3"><span class="b-enum">(i)</span> developed or provided by a foreign entity of concern; or</p>
+<p class="b-l3"><span class="b-enum">(ii)</span> <mark class="anno">derived from a foundation model developed or provided by a foreign entity of concern</mark><span class="anno-note">What does “derived” mean here, exactly? For example, if I train a model in America, but with some traces from a Chinese model, does that count? Or if I distill a Chinese model into a new model in America?</span>; and</p>
+<p class="b-l2"><span class="b-enum">(B)</span> in the case of a foundation model&mdash;</p>
+<p class="b-l3"><span class="b-enum">(i)</span> has a total number of parameters, including as combined with any adapter, merger, or other modification, at or above the level determined by the Secretary under subsection (c)(1);</p>
+<p class="b-l3"><span class="b-enum">(ii)</span> is designated by the Secretary under subsection (c)(2); or</p>
+<p class="b-l3"><span class="b-enum">(iii)</span> the uploader declares was trained, tuned, or marketed for a covered use.</p>
+<p class="b-l1"><span class="b-enum">(6)</span> <span class="b-head">Covered platform.</span>&mdash;The term “covered platform” means any online service that hosts or distributes a covered model for download by the public or account holders and is based in the United States or serves users located in the United States.</p>
+<p class="b-l1"><span class="b-enum">(7)</span> <span class="b-head">Covered use.</span>&mdash;The term “covered use” means an <mark class="anno">offensive cyber operation or the development of a chemical, biological, radiological, or nuclear weapon</mark><span class="anno-note">Most sufficiently large models could potentially be used for one of the covered uses listed here, at least partially. Even with thorough testing, these sorts of holes seem inevitable for the time being. These issues also aren’t limited to open source models, and it is unclear whether open or closed source models are more dangerous; see <a href="https://www.nytimes.com/2026/12/02/opinion/ai-terrorism-boko-haram.html" target="_blank" rel="noopener">this piece</a>.</span>.</p>
+<p class="b-l1"><span class="b-enum">(8)</span> <span class="b-head">Derived from.</span>&mdash;The term “derived from”, with regard to a foundation model, means anything created by fine-tuning, distilling, merging, quantizing, or otherwise modifying the weights of a foundation model.</p>
+<p class="b-l1"><span class="b-enum">(9)</span> <span class="b-head">Download.</span>&mdash;The term “download” means <mark class="anno">any transfer of the weights or files of a covered model to a user</mark><span class="anno-note">Existing regulation keeps open source software that is published internationally outside of export controls, and similar rules apply in the AI space. If these weights are seen as tools, it’s unclear why this bill departs from that stance. See <a href="https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734/section-734.7" target="_blank" rel="noopener">15 CFR 734.7</a>.</span>, including through a website, command-line tool, or application programming interface.</p>
+<p class="b-l1"><span class="b-enum">(10)</span> <span class="b-head">Downloader.</span>&mdash;The term “downloader” means a user of a covered platform who downloads a covered model.</p>
+<p class="b-l1"><span class="b-enum">(11)</span> <span class="b-head">Foreign entity of concern.</span>&mdash;The term “foreign entity of concern” has the meaning given that term in section 40207(a) of the Surface Transportation Reauthorization Act of 2021 (42 U.S.C. 18741(a)).</p>
+<p class="b-l1"><span class="b-enum">(12)</span> <span class="b-head">Foundation model.</span>&mdash;The term “foundation model” means a software component of an information system that meets each of the following requirements:</p>
+<p class="b-l2"><span class="b-enum">(A)</span> Implements artificial intelligence.</p>
+<p class="b-l2"><span class="b-enum">(B)</span> Uses computational, statistical, or machine-learning techniques to produce outputs from a defined set of inputs.</p>
+<p class="b-l2"><span class="b-enum">(C)</span> Is trained on a broad data set.</p>
+<p class="b-l2"><span class="b-enum">(D)</span> Is designed for generality of output.</p>
+<p class="b-l2"><span class="b-enum">(E)</span> Is adaptable to a wide range of distinctive tasks.</p>
+<p class="b-l1"><span class="b-enum">(13)</span> <span class="b-head">Registration information.</span>&mdash;The term “registration information” means&mdash;</p>
+<p class="b-l2"><span class="b-enum">(A)</span> any information collected under subsection (a); and</p>
+<p class="b-l2"><span class="b-enum">(B)</span> any record of the upload or download of a covered model by a user, including the date, time, internet protocol address, and identity of the covered model uploaded or downloaded.</p>
+<p class="b-l1"><span class="b-enum">(14)</span> <span class="b-head">Secretary.</span>&mdash;The term “Secretary” means the Secretary of Commerce.</p>
+<p class="b-l1"><span class="b-enum">(15)</span> <span class="b-head">Tool.</span>&mdash;The term “tool” means <mark class="anno">any software, dataset, or other component, other than a foundation model or AI agent, that is designed or marketed to</mark><span class="anno-note">This seems somewhat too broad. For example, if someone released a new biological dataset or a bio data bank, would that count? In principle, anything that improves capabilities could also improve these covered uses.</span>&mdash;</p>
+<p class="b-l2"><span class="b-enum">(A)</span> enable, enhance, or extend the capability of a foundation model or AI agent to perform a covered use; or</p>
+<p class="b-l2"><span class="b-enum">(B)</span> remove, disable, or circumvent the safety training or safeguards of a foundation model developed or provided by a foreign entity of concern, or derived from such foundation model.</p>
+<p class="b-l1"><span class="b-enum">(16)</span> <span class="b-head">Uploader.</span>&mdash;The term “uploader” means a user of a covered platform who uploads or otherwise makes available a covered model on the platform.</p>
+  </div>
+  <div class="anno-notes" aria-hidden="true"></div>
+</div>
